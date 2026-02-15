@@ -1,0 +1,71 @@
+{
+  "info": {
+    "_postman_id": "f08f8f95-08ea-4d3f-b2b8-729f0ab2bc7f",
+    "name": "Lane Assignment Service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1) Submit Input Data",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"lanes\": [\n    {\"id\": 1, \"origin\": \"Mumbai\", \"destination\": \"Delhi\"},\n    {\"id\": 2, \"origin\": \"Delhi\", \"destination\": \"Bangalore\"},\n    {\"id\": 3, \"origin\": \"Chennai\", \"destination\": \"Kolkata\"},\n    {\"id\": 4, \"origin\": \"Pune\", \"destination\": \"Hyderabad\"},\n    {\"id\": 5, \"origin\": \"Ahmedabad\", \"destination\": \"Jaipur\"}\n  ],\n  \"transporters\": [\n    {\n      \"id\": 1,\n      \"name\": \"Transporter T1\",\n      \"laneQuotes\": [\n        {\"laneId\": 1, \"quote\": 20835},\n        {\"laneId\": 2, \"quote\": 10512},\n        {\"laneId\": 3, \"quote\": 22105},\n        {\"laneId\": 4, \"quote\": 42481},\n        {\"laneId\": 5, \"quote\": 19862}\n      ]\n    },\n    {\n      \"id\": 2,\n      \"name\": \"Transporter T2\",\n      \"laneQuotes\": [\n        {\"laneId\": 1, \"quote\": 48844},\n        {\"laneId\": 2, \"quote\": 31326},\n        {\"laneId\": 3, \"quote\": 18640},\n        {\"laneId\": 4, \"quote\": 45828},\n        {\"laneId\": 5, \"quote\": 18297}\n      ]\n    },\n    {\n      \"id\": 3,\n      \"name\": \"Transporter T3\",\n      \"laneQuotes\": [\n        {\"laneId\": 1, \"quote\": 39020},\n        {\"laneId\": 2, \"quote\": 20648},\n        {\"laneId\": 3, \"quote\": 31438},\n        {\"laneId\": 4, \"quote\": 36447},\n        {\"laneId\": 5, \"quote\": 12789}\n      ]\n    },\n    {\n      \"id\": 4,\n      \"name\": \"Transporter T4\",\n      \"laneQuotes\": [\n        {\"laneId\": 1, \"quote\": 14400},\n        {\"laneId\": 2, \"quote\": 44514},\n        {\"laneId\": 3, \"quote\": 14316},\n        {\"laneId\": 4, \"quote\": 10678},\n        {\"laneId\": 5, \"quote\": 13032}\n      ]\n    },\n    {\n      \"id\": 5,\n      \"name\": \"Transporter T5\",\n      \"laneQuotes\": [\n        {\"laneId\": 1, \"quote\": 11601},\n        {\"laneId\": 2, \"quote\": 19760},\n        {\"laneId\": 3, \"quote\": 40870},\n        {\"laneId\": 4, \"quote\": 20635},\n        {\"laneId\": 5, \"quote\": 26421}\n      ]\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/transporters/input",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "transporters",
+            "input"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2) Get Optimized Assignment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"maxTransporters\": 3\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/transporters/assignment",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "transporters",
+            "assignment"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ]
+}
